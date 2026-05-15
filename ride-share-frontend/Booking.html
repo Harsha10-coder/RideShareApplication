@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Confirm Ride</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  height:100%;
+  font-family:Arial,sans-serif;
+  background:url('images/bg.jpg') no-repeat center/cover;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(3px);
+  z-index:-1;
+}
+
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.card{
+  width:360px;
+  padding:28px 24px;
+  background:rgba(255,255,255,0.3);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.3);
+  text-align:center;
+}
+
+.card h2{
+  margin-bottom:20px;
+  color:#000;
+  font-size:32px;
+}
+
+/* Vehicle section */
+
+.vehicle-box img{
+  width:95px;
+  margin-bottom:10px;
+}
+
+.vehicle-box h3{
+  color:#000;
+  margin-bottom:8px;
+}
+
+/* Ride details */
+
+.detail{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:12px 0;
+  color:#000;
+  font-size:15px;
+  justify-content:center;
+}
+
+/* Fare */
+
+.fare{
+  margin-top:15px;
+  font-size:20px;
+  font-weight:bold;
+  color:#000;
+}
+
+/* Buttons */
+
+button{
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:14px;
+  transition:.3s;
+}
+
+.confirm-btn{
+  background:#28a745;
+  color:white;
+}
+
+.confirm-btn:hover{
+  background:#1e7e34;
+  transform:scale(1.02);
+}
+
+.edit-btn{
+  background:#ffc107;
+  color:#000;
+}
+
+.edit-btn:hover{
+  background:#e0a800;
+  transform:scale(1.02);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <h2>
+      <i class="fa-solid fa-circle-check"></i>
+      Confirm Your Ride
+    </h2>
+
+    <!-- Vehicle -->
+
+    <div class="vehicle-box">
+
+      <img id="vehicleImg" src="" alt="Vehicle">
+
+      <h3 id="vehicleName"></h3>
+
+    </div>
+
+    <!-- Pickup -->
+
+    <div class="detail">
+
+      <i class="fa-solid fa-location-dot"></i>
+
+      <span id="pickupText"></span>
+
+    </div>
+
+    <!-- Drop -->
+
+    <div class="detail">
+
+      <i class="fa-solid fa-location-dot"></i>
+
+      <span id="dropText"></span>
+
+    </div>
+
+    <!-- Fare -->
+
+    <div class="fare">
+
+      Fare :
+      <i class="fa-solid fa-indian-rupee-sign"></i>
+
+      <span id="fareAmount"></span>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <button class="confirm-btn"
+            onclick="confirmRide()">
+
+      <i class="fa-solid fa-car-side"></i>
+
+      Confirm Ride
+
+    </button>
+
+    <button class="edit-btn"
+            onclick="editRide()">
+
+      <i class="fa-solid fa-pen"></i>
+
+      Edit Ride
+
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+/* Read data from URL */
+
+const params =
+new URLSearchParams(window.location.search);
+
+const vehicle =
+params.get('vehicle') || 'car';
+
+const pickup =
+params.get('pickup') || 'Pickup Location';
+
+const drop =
+params.get('drop') || 'Drop Location';
+
+const fare =
+params.get('fare') || 0;
+
+/* Elements */
+
+const vehicleImg =
+document.getElementById('vehicleImg');
+
+const vehicleName =
+document.getElementById('vehicleName');
+
+const fareAmount =
+document.getElementById('fareAmount');
+
+/* Display locations */
+
+document.getElementById('pickupText')
+.textContent = pickup;
+
+document.getElementById('dropText')
+.textContent = drop;
+
+/* Vehicle */
+
+if(vehicle === 'bike'){
+
+vehicleImg.src = 'images/bike.png';
+
+vehicleName.textContent = 'Bike';
+
+}
+else if(vehicle === 'auto'){
+
+vehicleImg.src = 'images/auto.png';
+
+vehicleName.textContent = 'Auto';
+
+}
+else{
+
+vehicleImg.src = 'images/car.png';
+
+vehicleName.textContent = 'Car';
+
+}
+
+fareAmount.textContent = fare;
+
+/* Save ride details */
+
+localStorage.setItem(
+'vehicle',
+vehicleName.textContent
+);
+
+localStorage.setItem(
+'pickup',
+pickup
+);
+
+localStorage.setItem(
+'drop',
+drop
+);
+
+localStorage.setItem(
+'fare',
+fare
+);
+
+/* Confirm Ride */
+
+function confirmRide(){
+
+localStorage.setItem("paymentDone","false");
+
+window.location.href = "driver.html";
+
+}
+
+/* Edit Ride */
+
+function editRide(){
+
+window.location.href =
+"Search.html";
+
+}
+
+</script>
+
+</body>
+</html>

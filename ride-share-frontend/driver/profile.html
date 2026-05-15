@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Driver Profile</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:url('../images/bg.jpg') no-repeat center/cover;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            background:rgba(255,255,255,0.25);
+            backdrop-filter:blur(3px);
+            z-index:-1;
+        }
+
+        .card{
+            width:350px;
+            padding:25px;
+            background:rgba(255,255,255,0.35);
+            backdrop-filter:blur(15px);
+            border-radius:18px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h2{
+            margin-bottom:20px;
+        }
+
+        p{
+            margin:12px 0;
+            font-size:18px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h2>Driver Profile</h2>
+
+        <p><b>Name:</b> <span id="name"></span></p>
+
+        <p><b>Vehicle:</b> <span id="vehicle"></span></p>
+
+        <p><b>Vehicle Number:</b> <span id="number"></span></p>
+
+        <p><b>License:</b> Uploaded</p>
+
+        <p><b>Insurance:</b> Verified</p>
+
+        <p><b>Rating:</b> ⭐<span id="rating"></span></p>
+
+    </div>
+
+<script>
+
+async function loadProfile(){
+
+try{
+
+const name = localStorage.getItem("driverName");
+
+const response = await fetch(`http://localhost:3000/api/drivers/${name}`);
+
+const data = await response.json();
+
+document.getElementById("name").innerText = data.name || "Captain";
+
+document.getElementById("vehicle").innerText = data.vehicle || "Bike";
+
+document.getElementById("number").innerText = data.vehicle_number || "AP16AB1234";
+
+document.getElementById("rating").innerText = data.rating || "4.8";
+
+}catch(err){
+
+console.log(err);
+
+}
+
+}
+
+loadProfile();
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RideShare Login</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+height:100%;
+font-family:Arial;
+background:url('images/bg.jpg') no-repeat center/cover;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(3px);
+}
+
+.card{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:340px;
+padding:30px;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(15px);
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+text-align:center;
+z-index:1;
+}
+
+.card h1{
+margin-bottom:5px;
+}
+
+.card p{
+margin-bottom:20px;
+color:#333;
+}
+
+.role-box{
+display:flex;
+gap:10px;
+margin-bottom:15px;
+}
+
+.role-btn{
+flex:1;
+padding:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+background:#007bff;
+color:white;
+}
+
+.active{
+background:white;
+color:#007bff;
+border:2px solid #007bff;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+outline:none;
+}
+
+.login-btn{
+width:100%;
+padding:12px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+margin-top:10px;
+}
+
+.bottom{
+display:flex;
+justify-content:space-between;
+margin-top:15px;
+}
+
+.bottom a{
+text-decoration:none;
+color:black;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>RideShare Login</h1>
+
+<p>Select Role & Login</p>
+
+<div class="role-box">
+
+<button 
+class="role-btn active" 
+id="userBtn"
+onclick="selectRole('user')">
+User
+</button>
+
+<button 
+class="role-btn" 
+id="captainBtn"
+onclick="selectRole('captain')">
+Captain
+</button>
+
+</div>
+
+<form id="loginForm">
+
+<input 
+type="text" 
+id="name" 
+placeholder="Enter Name"
+required
+>
+
+<input 
+type="password" 
+id="password" 
+placeholder="Enter Password"
+required
+>
+
+<button class="login-btn" type="submit">
+Login
+</button>
+
+</form>
+
+<div class="bottom">
+
+<a href="index.html">
+← Back
+</a>
+
+<a href="Register.html">
+Create Account
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+let selectedRole = "user";
+
+// role select
+function selectRole(role){
+
+selectedRole = role;
+
+// save role
+localStorage.setItem("selectedRole",role);
+
+const userBtn = document.getElementById("userBtn");
+const captainBtn = document.getElementById("captainBtn");
+
+if(role === "user"){
+
+userBtn.classList.add("active");
+captainBtn.classList.remove("active");
+
+}else{
+
+captainBtn.classList.add("active");
+userBtn.classList.remove("active");
+
+}
+
+}
+
+// login
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", async (e)=>{
+
+e.preventDefault();
+
+const name = document.getElementById("name").value;
+const password = document.getElementById("password").value;
+
+try{
+
+const response = await fetch("http://localhost:3000/login",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+name,
+password,
+role:selectedRole
+})
+
+});
+
+const data = await response.json();
+
+if(response.ok){
+
+alert("Login Successful ✅");
+
+// save role
+localStorage.setItem("role",selectedRole);
+localStorage.setItem("username",name);
+
+// save captain name
+if(selectedRole === "captain"){
+
+localStorage.setItem("captainName",name);
+
+// redirect captain dashboard
+window.location.href = "driver/driver-dashboard.html";
+
+}else{
+
+// redirect user dashboard
+window.location.href = "Dashboard.html";
+
+}
+
+}else{
+
+alert(data.message || "Invalid Credentials");
+
+}
+
+}catch(error){
+
+console.log(error);
+
+alert("Server Error");
+
+}
+
+});
+
+</script>
+</body>
+</html>

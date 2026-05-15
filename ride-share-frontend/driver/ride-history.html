@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Ride History</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:url('../images/bg.jpg') no-repeat center/cover;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(3px);
+z-index:-1;
+}
+
+.card{
+width:420px;
+padding:25px;
+background:rgba(255,255,255,0.35);
+backdrop-filter:blur(15px);
+border-radius:18px;
+}
+
+h2{
+margin-bottom:20px;
+text-align:center;
+}
+
+.ride{
+background:white;
+padding:15px;
+border-radius:12px;
+margin-top:15px;
+}
+
+.ride p{
+margin:8px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Ride History 🚖</h2>
+
+<div class="ride">
+
+<p>
+<b>User:</b>
+<span id="user"></span>
+</p>
+
+<p>
+<b>Pickup:</b>
+<span id="pickup"></span>
+</p>
+
+<p>
+<b>Drop:</b>
+<span id="drop"></span>
+</p>
+
+<p>
+<b>Vehicle:</b>
+<span id="vehicle"></span>
+</p>
+
+<p>
+<b>Fare:</b>
+₹<span id="fare"></span>
+</p>
+
+<p style="color:green;">
+<b>Status:</b>
+Completed ✅
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("user").innerText =
+localStorage.getItem("username");
+
+document.getElementById("pickup").innerText =
+localStorage.getItem("pickup");
+
+document.getElementById("drop").innerText =
+localStorage.getItem("drop");
+
+document.getElementById("vehicle").innerText =
+localStorage.getItem("vehicle");
+
+document.getElementById("fare").innerText =
+localStorage.getItem("fare");
+
+</script>
+
+</body>
+</html>

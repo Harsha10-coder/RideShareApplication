@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  height:100%;
+  font-family:Arial;
+  background:url('images/bg.jpg') no-repeat center/cover;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(31,27,27,0.2);
+  backdrop-filter:blur(2px);
+}
+
+.card{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:320px;
+  padding:30px;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+  text-align:center;
+  z-index:1;
+}
+
+.card h2{
+  color:#fff;
+  margin-bottom:20px;
+}
+
+.card input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:10px;
+  outline:none;
+}
+
+.card button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#007bff;
+  color:#fff;
+  cursor:pointer;
+  margin-top:10px;
+  font-size:16px;
+}
+
+.card button:hover{
+  background:#0056b3;
+}
+
+.link{
+  color:#fff;
+  text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2 id="title">User Register</h2>
+
+<form id="regForm">
+
+<input 
+type="text" 
+id="name" 
+placeholder="Enter Name" 
+required
+>
+
+<input 
+type="email" 
+id="email" 
+placeholder="Enter Email" 
+required
+>
+
+<input 
+type="password" 
+id="pwd" 
+placeholder="Enter Password" 
+required
+>
+
+<input 
+type="password" 
+id="cpwd" 
+placeholder="Confirm Password" 
+required
+>
+
+<button type="submit">
+Register
+</button>
+
+</form>
+
+<br>
+
+<a href="Login.html" class="link">
+Already have account?
+</a>
+
+</div>
+
+<script>
+
+// role detect
+const role = localStorage.getItem("selectedRole") || "user";
+
+// title change
+if(role === "captain"){
+
+document.getElementById("title").innerText = "Captain Register";
+
+}
+
+// form submit
+const regForm = document.getElementById("regForm");
+
+regForm.addEventListener("submit", async (e)=>{
+
+e.preventDefault();
+
+const name = document.getElementById("name").value;
+const email = document.getElementById("email").value;
+const password = document.getElementById("pwd").value;
+const confirmPassword = document.getElementById("cpwd").value;
+
+// password match
+if(password !== confirmPassword){
+
+alert("Passwords do not match ❌");
+return;
+
+}
+
+try{
+
+const response = await fetch("http://localhost:3000/register",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+name,
+email,
+password,
+role
+
+})
+
+});
+
+const data = await response.json();
+
+if(data.success){
+
+alert("Registered Successfully ✅");
+
+localStorage.setItem("username",name);
+localStorage.setItem("driverName",name);
+
+window.location.href = "Login.html";
+
+}else{
+
+alert(data.message);
+
+}
+
+}catch(error){
+
+console.log(error);
+
+alert("Server Error");
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

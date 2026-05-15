@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ride Requests</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:url('../images/bg.jpg') no-repeat center/cover;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(3px);
+z-index:-1;
+}
+
+.card{
+width:420px;
+padding:25px;
+background:rgba(255,255,255,0.35);
+backdrop-filter:blur(15px);
+border-radius:18px;
+}
+
+button{
+padding:10px;
+margin-top:10px;
+width:48%;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.accept{
+background:#28a745;
+color:white;
+}
+
+.reject{
+background:#dc3545;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Ride Request</h2>
+
+<p><b>User:</b> Rahul</p>
+
+<p><b>Pickup:</b> College</p>
+
+<p><b>Drop:</b> City Mall</p>
+
+<p><b>Fare:</b> ₹150</p>
+
+<button class="accept" onclick="acceptRide()">Accept</button>
+<button class="reject" onclick="rejectRide()">Reject</button>
+
+</div>
+
+<script>
+
+function acceptRide(){
+window.location.href="active-ride.html";
+}
+
+function rejectRide(){
+alert("Ride Rejected");
+window.location.href="driver-dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

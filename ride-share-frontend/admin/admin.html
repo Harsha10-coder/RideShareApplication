@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+html,body{
+height:100%;
+background:url('images/bg.jpg') no-repeat center/cover;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(4px);
+z-index:-1;
+}
+
+.container{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+width:900px;
+padding:30px;
+background:rgba(255,255,255,0.30);
+backdrop-filter:blur(15px);
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.title{
+text-align:center;
+font-size:38px;
+font-weight:bold;
+margin-bottom:30px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.box{
+background:rgba(255,255,255,0.35);
+padding:25px;
+border-radius:18px;
+text-align:center;
+}
+
+.box i{
+font-size:40px;
+margin-bottom:15px;
+color:#007bff;
+}
+
+.box h2{
+font-size:35px;
+margin-top:10px;
+}
+
+.box p{
+font-size:18px;
+font-weight:bold;
+}
+
+.bottom{
+margin-top:30px;
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+button{
+padding:14px 25px;
+border:none;
+border-radius:12px;
+font-size:16px;
+cursor:pointer;
+font-weight:bold;
+color:white;
+}
+
+.refresh{
+background:#007bff;
+}
+
+.logout{
+background:#dc3545;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="title">
+<i class="fa-solid fa-user-shield"></i>
+Admin Dashboard
+</div>
+
+<div class="stats">
+
+<div class="box">
+<i class="fa-solid fa-users"></i>
+<p>Total Users</p>
+<h2 id="users">0</h2>
+</div>
+
+<div class="box">
+<i class="fa-solid fa-car"></i>
+<p>Total Drivers</p>
+<h2 id="drivers">0</h2>
+</div>
+
+<div class="box">
+<i class="fa-solid fa-road"></i>
+<p>Total Rides</p>
+<h2 id="rides">0</h2>
+</div>
+
+<div class="box">
+<i class="fa-solid fa-wallet"></i>
+<p>Total Earnings</p>
+<h2>₹ <span id="earnings">0</span></h2>
+</div>
+
+</div>
+
+<div class="bottom">
+
+<button class="refresh"
+onclick="loadAdminData()">
+
+<i class="fa-solid fa-rotate"></i>
+Refresh
+
+</button>
+
+<button class="logout"
+onclick="logout()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+async function loadAdminData(){
+
+try{
+
+const response =
+await fetch("http://localhost:3000/admin/stats");
+
+const data =
+await response.json();
+
+document.getElementById("users").innerText =
+data.totalUsers || 0;
+
+document.getElementById("drivers").innerText =
+data.totalDrivers || 0;
+
+document.getElementById("rides").innerText =
+data.totalRides || 0;
+
+document.getElementById("earnings").innerText =
+data.totalEarnings || 0;
+
+}catch(error){
+
+console.log(error);
+
+alert("Failed to load admin data");
+
+}
+
+}
+
+loadAdminData();
+
+function logout(){
+
+window.location.href = "Login.html";
+
+}
+
+</script>
+
+</body>
+</html>

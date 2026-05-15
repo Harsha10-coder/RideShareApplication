@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Active Ride</title>
+
+    <style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:url('../images/bg.jpg') no-repeat center/cover;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(3px);
+z-index:-1;
+}
+
+.card{
+width:380px;
+padding:30px;
+background:rgba(255,255,255,0.35);
+backdrop-filter:blur(15px);
+border-radius:18px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.card h2{
+margin-bottom:20px;
+}
+
+.info{
+background:rgba(255,255,255,0.35);
+padding:15px;
+border-radius:12px;
+margin-top:15px;
+text-align:left;
+}
+
+.info p{
+margin:12px 0;
+font-size:17px;
+}
+
+.status{
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+color:green;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:20px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+background:#1d7c34;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>🚖 Active Ride</h2>
+
+<div class="info">
+
+<p>
+<b>Passenger:</b>
+<span id="user"></span>
+</p>
+
+<p>
+<b>Pickup:</b>
+<span id="pickup"></span>
+</p>
+
+<p>
+<b>Drop:</b>
+<span id="drop"></span>
+</p>
+
+<p>
+<b>Vehicle:</b>
+<span id="vehicle"></span>
+</p>
+
+<p>
+<b>Fare:</b>
+₹<span id="fare"></span>
+</p>
+
+</div>
+
+<div class="status">
+
+Passenger On Board ✅
+
+</div>
+
+<button onclick="completeRide()">
+
+Complete Ride
+
+</button>
+
+</div>
+
+<script>
+
+fetch("http://localhost:3000/activeRide")
+
+.then(res => res.json())
+
+.then(data => {
+
+const ride = data.ride;
+
+document.getElementById("user")
+.innerText = ride.username;
+
+document.getElementById("pickup")
+.innerText = ride.pickup;
+
+document.getElementById("drop")
+.innerText = ride.drop_location;
+
+});
+
+function completeRide(){
+
+localStorage.setItem("rideCompleted","true");
+
+alert("Ride Completed ✅");
+
+window.location.href = "ride-history.html";
+
+}
+
+</script>
+</body>
+
+</html>

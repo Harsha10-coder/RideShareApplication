@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wallet</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  height:100%;
+  font-family:Arial;
+  background:url('images/bg.jpg') no-repeat center/cover;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,.25);
+  backdrop-filter:blur(3px);
+}
+
+.container{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  width:370px;
+  padding:30px;
+  background:rgba(255,255,255,.3);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+/* Wallet Balance */
+
+.wallet-box{
+  background:rgba(255,255,255,0.45);
+  padding:15px;
+  border-radius:15px;
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.wallet-box p{
+  font-size:15px;
+  color:#333;
+}
+
+.balance{
+  font-size:28px;
+  font-weight:bold;
+  margin-top:8px;
+  color:#28a745;
+}
+
+/* Fare */
+
+.amount{
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  margin:18px 0;
+}
+
+/* Payment methods */
+
+.methods label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#fff;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.methods label:hover{
+  transform:scale(1.02);
+}
+
+/* Button */
+
+button{
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:12px;
+  background:#28a745;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+  margin-top:10px;
+  transition:.3s;
+}
+
+button:hover{
+  background:#1e7e34;
+}
+
+/* Back button */
+
+.back-btn{
+  background:#007bff;
+}
+
+.back-btn:hover{
+  background:#0056b3;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <h2>
+      <i class="fa-solid fa-wallet"></i>
+      Wallet Payment
+    </h2>
+
+    <!-- Wallet Balance -->
+
+    <div class="wallet-box">
+
+      <p>Available Balance</p>
+
+      <div class="balance">
+        ₹ <span id="walletBalance"></span>
+      </div>
+
+    </div>
+
+    <!-- Ride Fare -->
+
+    <div class="amount">
+
+      Ride Fare :
+      <i class="fa-solid fa-indian-rupee-sign"></i>
+
+      <span id="fare"></span>
+
+    </div>
+
+    <!-- Payment Methods -->
+
+    <div class="methods">
+
+      <label>
+        <input type="radio" name="pay" checked>
+        Wallet
+      </label>
+
+      <label>
+        <input type="radio" name="pay">
+        Card
+      </label>
+
+      <label>
+        <input type="radio" name="pay">
+        Cash
+      </label>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <button onclick="payNow()">
+      <i class="fa-solid fa-credit-card"></i>
+      Pay Now
+    </button>
+
+    <button class="back-btn" onclick="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+/* Fare */
+
+const fare = Number(localStorage.getItem("fare")) || 0;
+
+document.getElementById("fare").textContent = fare;
+
+/* Wallet balance */
+
+let wallet = Number(localStorage.getItem("walletBalance"));
+
+if(!wallet){
+  wallet = 1000;
+  localStorage.setItem("walletBalance", wallet);
+}
+
+document.getElementById("walletBalance").textContent = wallet;
+
+/* Payment */
+
+function payNow(){
+
+  if(wallet < fare){
+
+    alert("Insufficient Balance ❌");
+    return;
+
+  }
+
+  wallet = wallet - fare;
+
+  localStorage.setItem("walletBalance", wallet);
+
+  localStorage.setItem("payment","done");
+
+  alert("Payment Successful ✅");
+
+  location.href = "Feedback.html";
+
+}
+
+/* Back */
+
+function goBack(){
+
+  location.href = "RideCompleted.html";
+
+}
+
+</script>
+
+</body>
+</html>

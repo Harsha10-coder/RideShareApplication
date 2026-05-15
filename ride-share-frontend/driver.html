@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Driver & Live Tracking</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+height:100%;
+font-family:Arial,sans-serif;
+background:url('images/bg.jpg') no-repeat center/cover;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(4px);
+z-index:-1;
+}
+
+.container{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+width:460px;
+background:rgba(255,255,255,0.35);
+backdrop-filter:blur(15px);
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Map */
+
+.map{
+width:100%;
+height:320px;
+border:none;
+}
+
+/* Driver Details */
+
+.details{
+padding:20px;
+}
+
+.driver{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:18px;
+}
+
+.driver img{
+width:60px;
+height:60px;
+border-radius:50%;
+}
+
+.driver h3{
+font-size:22px;
+}
+
+.rating{
+color:#666;
+margin-top:4px;
+}
+
+/* Ride Details */
+
+.ride-info p{
+margin:10px 0;
+font-size:17px;
+color:#111;
+}
+
+.ride-info i{
+margin-right:8px;
+color:#007bff;
+}
+
+/* Buttons */
+
+.btns{
+display:flex;
+gap:10px;
+margin-top:20px;
+}
+
+button{
+flex:1;
+padding:13px;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+color:white;
+font-weight:bold;
+transition:0.3s;
+}
+
+.call-btn{
+background:#28a745;
+}
+
+.call-btn:hover{
+background:#1d7c34;
+}
+
+.cancel-btn{
+background:#dc3545;
+}
+
+.cancel-btn:hover{
+background:#b52b38;
+}
+
+.complete-btn{
+background:#007bff;
+}
+
+.complete-btn:hover{
+background:#0056b3;
+}
+
+.status{
+margin-top:18px;
+text-align:center;
+font-size:18px;
+font-weight:bold;
+color:#28a745;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<!-- GOOGLE MAP -->
+
+<iframe
+class="map"
+src="https://maps.google.com/maps?q=nellore&t=&z=13&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+<div class="details">
+
+<!-- DRIVER -->
+
+<div class="driver">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+<div>
+
+<h3>Suresh</h3>
+
+<p class="rating">
+⭐ 4.8 • On the way
+</p>
+
+</div>
+
+</div>
+
+<!-- RIDE INFO -->
+
+<div class="ride-info">
+
+<p>
+<i class="fa-solid fa-car"></i>
+<b>Vehicle:</b>
+<span id="vehicle"></span>
+</p>
+
+<p>
+<i class="fa-solid fa-location-dot"></i>
+<b>Pickup:</b>
+<span id="pickup"></span>
+</p>
+
+<p>
+<i class="fa-solid fa-location-dot"></i>
+<b>Drop:</b>
+<span id="drop"></span>
+</p>
+
+<p>
+<i class="fa-solid fa-money-bill"></i>
+<b>Fare:</b>
+₹<span id="fare"></span>
+</p>
+
+</div>
+
+<!-- BUTTONS -->
+
+<div class="btns">
+
+<button class="call-btn"
+onclick="callDriver()">
+
+<i class="fa-solid fa-phone"></i>
+Call
+
+</button>
+
+<button class="cancel-btn"
+onclick="cancelRide()">
+
+<i class="fa-solid fa-xmark"></i>
+Cancel
+
+</button>
+
+<button class="complete-btn"
+onclick="manualComplete()">
+
+Complete
+
+</button>
+
+</div>
+
+<div class="status" id="statusText">
+Driver is arriving 🚖
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* CALL DRIVER */
+
+function callDriver(){
+
+alert("Driver Number: 9876543210 📞");
+
+}
+
+/* RESET DRIVER COMPLETE STATUS */
+
+localStorage.setItem("rideCompleted","false");
+
+/* LOAD RIDE DATA */
+
+document.getElementById("pickup").innerText =
+localStorage.getItem("pickup") || "Not Available";
+
+document.getElementById("drop").innerText =
+localStorage.getItem("drop") || "Not Available";
+
+document.getElementById("vehicle").innerText =
+localStorage.getItem("vehicle") || "Vehicle";
+
+document.getElementById("fare").innerText =
+localStorage.getItem("fare") || "0";
+
+/* CANCEL RIDE */
+
+function cancelRide(){
+
+alert("Ride Cancelled ❌");
+
+window.location.href = "Dashboard.html";
+
+}
+
+/* COMPLETE RIDE BY USER */
+
+function manualComplete(){
+
+window.location.href =
+"RideCompleted.html";
+
+}
+
+/* CHECK DRIVER COMPLETION */
+
+setInterval(()=>{
+
+const completed =
+localStorage.getItem("rideCompleted");
+
+if(completed === "true"){
+
+window.location.href =
+"RideCompleted.html";
+
+}
+
+},2000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RideShare Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  height:100%;
+  font-family:Arial,sans-serif;
+  background:url('images/bg.jpg') no-repeat center/cover;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(3px);
+  z-index:-1;
+}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  width:420px;
+  padding:30px 24px;
+  background:rgba(255,255,255,0.3);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.3);
+  position:relative;
+}
+
+/* Logout Button */
+.logout-btn{
+  position:absolute;
+  top:15px;
+  right:15px;
+  background:#ff4d4d;
+  color:white;
+  border:none;
+  padding:7px 11px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.logout-btn:hover{
+  background:#d93636;
+}
+
+/* Header */
+.header{
+  text-align:center;
+  margin-bottom:25px;
+  margin-top:15px;
+}
+
+.header h2{
+  color:#000;
+  font-size:33px;
+}
+
+.header p{
+  font-size:14px;
+  color:#222;
+  margin-top:5px;
+}
+
+/* Username */
+.username{
+  text-align:center;
+  font-size:16px;
+  color:#007bff;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+/* Main action */
+.main-action{
+  text-align:center;
+  margin:25px 0;
+}
+
+.main-action button{
+  width:100%;
+  padding:15px;
+  font-size:18px;
+  border:none;
+  border-radius:14px;
+  background:#28a745;
+  color:#fff;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.main-action button:hover{
+  background:#1e7e34;
+  transform:scale(1.02);
+}
+
+/* Recent Ride Card */
+.ride-card{
+  margin-top:20px;
+  background:rgba(255,255,255,0.4);
+  padding:15px;
+  border-radius:14px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.ride-card h3{
+  font-size:17px;
+  margin-bottom:10px;
+  color:#000;
+}
+
+.ride-card p{
+  font-size:14px;
+  color:#333;
+}
+
+/* Bottom nav */
+.bottom-nav{
+  display:flex;
+  justify-content:space-around;
+  margin-top:25px;
+  padding-top:15px;
+  border-top:1px solid rgba(0,0,0,0.2);
+}
+
+.bottom-nav div{
+  text-align:center;
+  font-size:13px;
+  color:#000;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.bottom-nav div:hover{
+  color:#007bff;
+  transform:translateY(-3px);
+}
+
+.bottom-nav i{
+  font-size:20px;
+  margin-bottom:5px;
+}
+
+/* Home Link */
+.home-link{
+  text-align:center;
+  margin-top:20px;
+}
+
+.home-link a{
+  text-decoration:none;
+  color:#000;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.home-link a:hover{
+  color:#007bff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <!-- Logout -->
+    <button class="logout-btn" onclick="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      Logout
+    </button>
+
+    <!-- Header -->
+    <div class="header">
+      <h2>RideShare</h2>
+      <p>Your safe & quick ride partner</p>
+    </div>
+
+    <!-- Username -->
+    <div class="username" id="welcomeUser">
+      Welcome 👋
+    </div>
+
+    <!-- Book Ride -->
+    <div class="main-action">
+      <button onclick="goToSearch()">
+        <i class="fa-solid fa-motorcycle"></i>
+        Book a Ride
+      </button>
+    </div>
+
+    <!-- Recent Ride Card -->
+    <div class="ride-card">
+
+      <h3>
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        Recent Rides
+      </h3>
+
+      <div id="recentRides">
+
+        <p>No rides found 🚖</p>
+
+      </div>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+
+      <div onclick="goToDashboard()">
+        <i class="fa-solid fa-house"></i>
+        <p>Home</p>
+      </div>
+
+      <div onclick="goToWallet()">
+        <i class="fa-solid fa-wallet"></i>
+        <p>Wallet</p>
+      </div>
+
+      <div onclick="goToProfile()">
+        <i class="fa-solid fa-user"></i>
+        <p>Profile</p>
+      </div>
+
+    </div>
+
+    <!-- Back -->
+    <div class="home-link">
+      <a href="index.html">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+      </a>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+/* Username display */
+
+const username = localStorage.getItem("username");
+
+if(username){
+
+document.getElementById("welcomeUser")
+.innerHTML =
+"Welcome " + username + " 👋";
+
+}
+
+/* Navigation */
+
+function goToSearch(){
+window.location.href = "Search.html";
+}
+
+function goToDashboard(){
+window.location.href = "Dashboard.html";
+}
+
+function goToWallet(){
+window.location.href = "Wallet.html";
+}
+
+function goToProfile(){
+window.location.href = "profile.html";
+}
+
+/* Logout */
+
+function logout(){
+
+localStorage.removeItem("token");
+localStorage.removeItem("role");
+localStorage.removeItem("username");
+
+alert("Logged out successfully ✅");
+
+window.location.href = "Login.html";
+}
+
+/* LOAD RECENT RIDES */
+
+async function loadRecentRides(){
+
+const username =
+localStorage.getItem("username");
+
+try{
+
+const response = await fetch(
+`http://localhost:3000/rides/${username}`
+);
+
+const rides = await response.json();
+
+const ridesBox =
+document.getElementById("recentRides");
+
+if(rides.length === 0){
+
+ridesBox.innerHTML =
+"<p>No rides found 🚖</p>";
+
+return;
+}
+
+let html = "";
+
+rides.forEach(ride => {
+
+html += `
+<div style="
+background:rgba(255,255,255,0.35);
+padding:10px;
+margin-top:10px;
+border-radius:12px;
+text-align:left;
+">
+
+<b>${ride.vehicle}</b><br>
+
+📍 ${ride.pickup}
+→ ${ride.drop_location}
+
+<br>
+
+💰 ₹${ride.fare}
+
+</div>
+`;
+});
+
+ridesBox.innerHTML = html;
+
+}catch(error){
+
+console.log(error);
+
+}
+
+}
+
+loadRecentRides();
+
+</script>
+
+</body>
+</html>

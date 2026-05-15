@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Driver Registration</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:url('../images/bg.jpg') no-repeat center/cover;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(3px);
+z-index:-1;
+}
+
+.card{
+width:380px;
+padding:25px;
+background:rgba(255,255,255,0.35);
+backdrop-filter:blur(15px);
+border-radius:20px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#007bff;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Driver Registration</h2>
+
+<input type="text" id="name" placeholder="Full Name">
+
+<input type="text" id="vehicle" placeholder="Vehicle">
+
+<input type="text" id="vehicleNumber" placeholder="Vehicle Number">
+
+<button onclick="submitForm()">Register</button>
+
+</div>
+
+<script>
+
+async function submitForm(){
+
+const driverData = {
+name:document.getElementById('name').value,
+vehicle:document.getElementById('vehicle').value,
+vehicle_number:document.getElementById('vehicleNumber').value,
+rating:4.8
+};
+
+const response = await fetch('http://localhost:5000/api/drivers/register',{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify(driverData)
+});
+
+const data = await response.json();
+
+alert(data.message);
+
+localStorage.setItem("driverName",driverData.name);
+
+window.location.href="profile.html";
+
+}
+
+</script>
+
+</body>
+</html>

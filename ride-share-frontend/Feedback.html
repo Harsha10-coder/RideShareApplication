@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rate Ride</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html,body{
+  height:100%;
+  font-family:Arial,sans-serif;
+  background:url('images/bg.jpg') no-repeat center/cover;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(3px);
+  z-index:-1;
+}
+
+.container{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  width:360px;
+  padding:25px;
+  background:rgba(255,255,255,0.3);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  text-align:center;
+}
+
+.card h2{
+  margin-bottom:10px;
+}
+
+.stars i{
+  font-size:30px;
+  color:#ccc;
+  cursor:pointer;
+}
+
+.stars i.active{
+  color:#f4c150;
+}
+
+textarea{
+  width:100%;
+  height:80px;
+  border-radius:10px;
+  border:none;
+  padding:10px;
+  margin-top:12px;
+}
+
+button{
+  margin-top:15px;
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:#007bff;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <h2>
+      <i class="fa-solid fa-star"></i> Rate Your Ride
+    </h2>
+
+    <div class="stars" id="stars">
+      <i class="fa-solid fa-star"></i>
+      <i class="fa-solid fa-star"></i>
+      <i class="fa-solid fa-star"></i>
+      <i class="fa-solid fa-star"></i>
+      <i class="fa-solid fa-star"></i>
+    </div>
+
+    <textarea placeholder="Write your feedback..."></textarea>
+
+    <button onclick="goDashboard()">Submit</button>
+  </div>
+</div>
+
+<script>
+const stars=document.querySelectorAll(".stars i");
+
+stars.forEach((star,index)=>{
+  star.onclick=()=>{
+    stars.forEach(s=>s.classList.remove("active"));
+    for(let i=0;i<=index;i++){
+      stars[i].classList.add("active");
+    }
+  }
+});
+
+function goDashboard(){
+  location.href="Dashboard2.html";
+}
+</script>
+
+</body>
+</html>
+

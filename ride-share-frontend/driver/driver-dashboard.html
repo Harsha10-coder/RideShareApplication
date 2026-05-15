@@ -1,0 +1,174 @@
+<!-- driver-dashboard.html -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Driver Dashboard</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: Arial;
+            background: url('../images/bg.jpg') no-repeat center/cover;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(3px);
+            z-index: -1;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .sidebar li {
+            list-style: none;
+            padding: 12px;
+            margin: 10px 0;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .sidebar li:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            width: 400px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(15px);
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .stat {
+            margin: 12px 0;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="sidebar">
+
+            <h2>Driver Panel</h2>
+
+            <ul>
+
+                <li onclick="location.href='active-ride.html'">
+                    <i class="fa-solid fa-car"></i> Active Ride
+                </li>
+
+                <li onclick="location.href='ride-history.html'">
+                    <i class="fa-solid fa-clock"></i> Ride History
+                </li>
+
+                <li onclick="location.href='profile.html'">
+                    <i class="fa-solid fa-user"></i> Profile
+                </li>
+
+                <li onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="content">
+
+            <div class="card">
+
+                <h2>Driver Dashboard</h2>
+
+                <div class="stat">
+                    Total Rides:
+                    <b id="rides"></b>
+                </div>
+
+                <div class="stat">
+                    Pending Requests:
+                    <b>3</b>
+                </div>
+
+                <div class="stat">
+                    Today's Earnings:
+                    <b>₹<span id="earnings"></span></b>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        fetch("http://localhost:3000/driverDashboard")
+
+            .then(res => res.json())
+
+            .then(data => {
+
+                document.getElementById("rides")
+                    .innerText =
+                    data.stats.totalRides;
+
+                document.getElementById("earnings")
+                    .innerText =
+                    data.stats.earnings || 0;
+
+            });
+
+        function logout() {
+
+            localStorage.removeItem('token');
+            localStorage.removeItem('role');
+
+            window.location.href = "../Login.html";
+        }
+
+    </script>
+
+</body>
+
+</html>

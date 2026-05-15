@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Waiting for Driver</title>
+
+<style>
+
+body{
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+background:url('images/bg.jpg') no-repeat center/cover;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(3px);
+}
+
+.card{
+position:relative;
+z-index:1;
+background:rgba(255,255,255,0.35);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Waiting for Driver Acceptance 🚖</h1>
+
+<p>Please wait...</p>
+
+</div>
+
+<script>
+
+localStorage.removeItem("rideAccepted");
+
+/* Check driver response */
+
+setInterval(()=>{
+
+const status =
+localStorage.getItem("rideAccepted");
+
+if(status === "true"){
+
+alert("Driver Accepted Ride ✅");
+
+window.location.href = "driver.html";
+
+}
+
+else if(status === "false"){
+
+alert("Driver Rejected Ride ❌");
+
+window.location.href = "Search.html";
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>

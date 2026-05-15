@@ -1,0 +1,269 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ride Completed</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  height:100%;
+  font-family:Arial,sans-serif;
+  background:url('images/bg.jpg') no-repeat center/cover;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(4px);
+  z-index:-1;
+}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  width:380px;
+  padding:30px 25px;
+  background:rgba(255,255,255,0.3);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  text-align:center;
+}
+
+.success-icon{
+  font-size:55px;
+  color:#28a745;
+  margin-bottom:15px;
+}
+
+.card h2{
+  font-size:34px;
+  margin-bottom:20px;
+  color:#000;
+}
+
+.info{
+  text-align:left;
+  margin-top:20px;
+  background:rgba(255,255,255,0.35);
+  padding:15px;
+  border-radius:14px;
+}
+
+.info p{
+  margin:10px 0;
+  font-size:16px;
+  color:#111;
+}
+
+.info i{
+  margin-right:8px;
+  color:#007bff;
+}
+
+.amount-box{
+  margin-top:20px;
+  background:rgba(255,255,255,0.35);
+  padding:18px;
+  border-radius:14px;
+}
+
+.amount-title{
+  font-size:15px;
+  margin-bottom:8px;
+  color:#222;
+}
+
+.amount{
+  font-size:32px;
+  font-weight:bold;
+  color:#000;
+}
+
+.status{
+  margin-top:20px;
+  font-size:18px;
+  font-weight:bold;
+  color:#dc3545;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#007bff;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+  margin-top:20px;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#0056b3;
+  transform:scale(1.02);
+}
+
+.home-btn{
+  background:#28a745;
+}
+
+.home-btn:hover{
+  background:#1e7e34;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <!-- Success Icon -->
+    <div class="success-icon">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+
+    <!-- Title -->
+    <h2>Ride Completed</h2>
+
+    <!-- Ride Info -->
+    <div class="info">
+
+      <p>
+        <i class="fa-solid fa-location-dot"></i>
+        <b>Pickup:</b>
+        <span id="pickup"></span>
+      </p>
+
+      <p>
+        <i class="fa-solid fa-location-dot"></i>
+        <b>Drop:</b>
+        <span id="drop"></span>
+      </p>
+
+      <p>
+        <i class="fa-solid fa-car"></i>
+        <b>Vehicle:</b>
+        <span id="vehicle"></span>
+      </p>
+
+    </div>
+
+    <!-- Fare -->
+    <div class="amount-box">
+
+      <div class="amount-title">
+        Total Fare
+      </div>
+
+      <div class="amount">
+        ₹ <span id="fare"></span>
+      </div>
+
+    </div>
+
+    <!-- Payment Status -->
+    <div class="status" id="payStatus">
+      Payment not done yet
+    </div>
+
+    <!-- Pay Button -->
+    <button id="payBtn" onclick="goWallet()">
+      <i class="fa-solid fa-wallet"></i>
+      Pay Now
+    </button>
+
+    <!-- Dashboard -->
+    <button class="home-btn" onclick="goDashboard()">
+      <i class="fa-solid fa-house"></i>
+      Back To Dashboard
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+/* Load Ride Details */
+
+document.getElementById("pickup").innerText =
+  localStorage.getItem("pickup") || "Not Available";
+
+document.getElementById("drop").innerText =
+  localStorage.getItem("drop") || "Not Available";
+
+document.getElementById("fare").innerText =
+  localStorage.getItem("fare") || "0";
+
+document.getElementById("vehicle").innerText =
+  localStorage.getItem("vehicle") || "Vehicle";
+
+/* Payment Status */
+
+const paymentDone = localStorage.getItem("paymentDone");
+
+if(paymentDone === "true"){
+
+  document.getElementById("payStatus").innerHTML =
+    "✅ Payment Successful";
+
+  document.getElementById("payStatus").style.color =
+    "#28a745";
+
+  document.getElementById("payBtn").innerHTML =
+    '<i class="fa-solid fa-circle-check"></i> Paid';
+
+  document.getElementById("payBtn").style.background =
+    "#28a745";
+
+}
+
+/* Go Wallet */
+
+function goWallet(){
+
+  if(paymentDone === "true"){
+
+    alert("Payment already completed");
+
+  }else{
+
+    location.href = "Wallet.html";
+
+  }
+
+}
+
+/* Dashboard */
+
+function goDashboard(){
+
+  location.href = "Dashboard.html";
+
+}
+
+</script>
+
+</body>
+</html>

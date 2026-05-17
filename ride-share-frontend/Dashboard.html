@@ -265,9 +265,12 @@ body::before{
 
 <script>
 
-/* Username display */
+/* USERNAME DISPLAY */
 
-const username = localStorage.getItem("username");
+/* USERNAME */
+
+const username =
+localStorage.getItem("username");
 
 if(username){
 
@@ -275,38 +278,59 @@ document.getElementById("welcomeUser")
 .innerHTML =
 "Welcome " + username + " 👋";
 
+}else{
+
+document.getElementById("welcomeUser")
+.innerHTML =
+"Welcome Guest 👋";
+
 }
 
-/* Navigation */
+
+/* NAVIGATION */
 
 function goToSearch(){
-window.location.href = "Search.html";
+
+window.location.href =
+"Search.html";
+
 }
 
 function goToDashboard(){
-window.location.href = "Dashboard.html";
+
+window.location.href =
+"Dashboard.html";
+
 }
 
 function goToWallet(){
-window.location.href = "Wallet.html";
+
+window.location.href =
+"Wallet.html";
+
 }
 
 function goToProfile(){
-window.location.href = "profile.html";
+
+window.location.href =
+"profile.html";
+
 }
 
-/* Logout */
+
+/* LOGOUT */
 
 function logout(){
 
-localStorage.removeItem("token");
-localStorage.removeItem("role");
-localStorage.removeItem("username");
+localStorage.clear();
 
 alert("Logged out successfully ✅");
 
-window.location.href = "Login.html";
+window.location.href =
+"Login.html";
+
 }
+
 
 /* LOAD RECENT RIDES */
 
@@ -317,14 +341,17 @@ localStorage.getItem("username");
 
 try{
 
-const response = await fetch(
+const response =
+await fetch(
 `http://localhost:3000/rides/${username}`
 );
 
-const rides = await response.json();
+const rides =
+await response.json();
 
 const ridesBox =
 document.getElementById("recentRides");
+
 
 if(rides.length === 0){
 
@@ -332,6 +359,7 @@ ridesBox.innerHTML =
 "<p>No rides found 🚖</p>";
 
 return;
+
 }
 
 let html = "";
@@ -339,6 +367,7 @@ let html = "";
 rides.forEach(ride => {
 
 html += `
+
 <div style="
 background:rgba(255,255,255,0.35);
 padding:10px;
@@ -357,7 +386,9 @@ text-align:left;
 💰 ₹${ride.fare}
 
 </div>
+
 `;
+
 });
 
 ridesBox.innerHTML = html;

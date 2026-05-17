@@ -42,6 +42,30 @@
             font-size:18px;
         }
 
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            border:none;
+            border-radius:8px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:15px;
+            border:none;
+            border-radius:10px;
+            background:#007bff;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
     </style>
 </head>
 
@@ -57,37 +81,74 @@
 
         <p><b>Vehicle Number:</b> <span id="number"></span></p>
 
-        <p><b>License:</b> Uploaded</p>
+        <p><b>License:</b> Uploaded ✅</p>
 
-        <p><b>Insurance:</b> Verified</p>
+        <p><b>Insurance:</b> Verified ✅</p>
 
         <p><b>Rating:</b> ⭐<span id="rating"></span></p>
 
+
+        <form id="licenseForm"
+              enctype="multipart/form-data">
+
+            <input type="text"
+                   name="driver_name"
+                   id="driver_name"
+                   placeholder="Driver Name"
+                   required>
+
+            <input type="text"
+                   name="license_number"
+                   placeholder="License Number"
+                   required>
+
+            <input type="file"
+                   name="license"
+                   required>
+
+            <button type="submit">
+                Upload License
+            </button>
+
+        </form>
+
     </div>
 
-<script>
+    <script>
 
 async function loadProfile(){
 
 try{
 
-const name = localStorage.getItem("driverName");
+const driverName =
+localStorage.getItem("driverName");
 
-const response = await fetch(`http://localhost:3000/api/drivers/${name}`);
+const response =
+await fetch(
+`http://localhost:3000/driverProfile/${driverName}`
+);
 
 const data = await response.json();
 
-document.getElementById("name").innerText = data.name || "Captain";
+if(data.success){
 
-document.getElementById("vehicle").innerText = data.vehicle || "Bike";
+document.getElementById("name").innerHTML =
+data.driver.name;
 
-document.getElementById("number").innerText = data.vehicle_number || "AP16AB1234";
+document.getElementById("vehicle").innerHTML =
+data.driver.vehicle || "Car";
 
-document.getElementById("rating").innerText = data.rating || "4.8";
+document.getElementById("number").innerHTML =
+data.driver.vehicle_number || "AP16AB1234";
 
-}catch(err){
+document.getElementById("rating").innerHTML =
+data.driver.rating || "4.8";
 
-console.log(err);
+}
+
+}catch(error){
+
+console.log(error);
 
 }
 

@@ -225,47 +225,55 @@ body::before{
   </button>
 
 </div>
-
 <script>
 
-/* Username */
+/* GET USERNAME */
 
 const username =
-localStorage.getItem("username") || "Guest User";
+localStorage.getItem("username");
 
-document.getElementById("username").innerHTML =
-username;
+/* SHOW USERNAME */
 
-document.getElementById("nameValue").innerHTML =
-username;
+document.getElementById("username")
+.innerHTML =
+username || "Guest User";
 
-/* Logout */
+document.getElementById("nameValue")
+.innerHTML =
+username || "Guest User";
+
+
+/* LOGOUT */
 
 function logout(){
 
 localStorage.clear();
 
-window.location.href = "Login.html";
+window.location.href =
+"Login.html";
 
 }
 
-/* Dashboard */
+
+/* DASHBOARD */
 
 function goDashboard(){
 
-window.location.href = "Dashboard.html";
+window.location.href =
+"Dashboard.html";
 
 }
 
-/* Home */
+
+/* HOME */
 
 function goHome(){
 
-window.location.href = "index.html";
+window.location.href =
+"index.html";
 
 }
 
 </script>
-
 </body>
 </html>

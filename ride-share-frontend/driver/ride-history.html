@@ -1,112 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ride History</title>
+<meta charset="UTF-8">
+<title>Ride History</title>
 
-    <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-        body{
-            height:100vh;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            background:url('../images/bg.png');
-            background-size:cover;
-            background-position:center;
-            backdrop-filter:blur(4px);
-        }
+<style>
 
-        .container{
-            width:700px;
-            background:rgba(255,255,255,0.25);
-            padding:30px;
-            border-radius:25px;
-            backdrop-filter:blur(10px);
-            box-shadow:0 8px 20px rgba(0,0,0,0.2);
-        }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
 
-        .title{
-            text-align:center;
-            font-size:48px;
-            font-weight:bold;
-            margin-bottom:25px;
-            color:#000;
-        }
+body{
+background:url('../images/bg.jpg') no-repeat center/cover;
+min-height:100vh;
+padding:40px;
+}
 
-        .history-card{
-            background:#fff;
-            padding:20px;
-            border-radius:18px;
-            margin-top:20px;
-            box-shadow:0 4px 10px rgba(0,0,0,0.1);
-        }
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(4px);
+z-index:-1;
+}
 
-        .history-card h3{
-            margin-bottom:12px;
-            color:#333;
-        }
+.container{
+max-width:700px;
+margin:auto;
+}
 
-        .history-card p{
-            margin:8px 0;
-            font-size:20px;
-            color:#222;
-        }
+.title{
+text-align:center;
+font-size:40px;
+margin-bottom:30px;
+color:#111;
+}
 
-        .status{
-            color:green;
-            font-weight:bold;
-        }
-    </style>
+.history-box{
+background:rgba(255,255,255,0.3);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:22px;
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.ride-card{
+background:rgba(255,255,255,0.25);
+padding:18px;
+border-radius:18px;
+margin-bottom:18px;
+}
+
+.ride-card p{
+margin:10px 0;
+font-size:17px;
+color:#111;
+}
+
+.no-rides{
+text-align:center;
+font-size:20px;
+color:#444;
+}
+
+</style>
 </head>
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <div class="title">🚖 Ride History</div>
+<h1 class="title">
+🚖 Ride History
+</h1>
 
-        <div class="history-card">
-            <h3>Ride 1</h3>
+<div class="history-box"
+id="historyBox">
 
-            <p><b>Passenger:</b> Chethana</p>
-            <p><b>Pickup:</b> Vijayawada</p>
-            <p><b>Drop:</b> Machilipatnam</p>
-            <p><b>Vehicle:</b> Bike</p>
-            <p><b>Fare:</b> ₹120</p>
-            <p class="status">Status: Completed ✅</p>
-        </div>
+<p class="no-rides">
+Loading rides...
+</p>
 
-        <div class="history-card">
-            <h3>Ride 2</h3>
+</div>
 
-            <p><b>Passenger:</b> Nikki</p>
-            <p><b>Pickup:</b> Guntur</p>
-            <p><b>Drop:</b> Vijayawada</p>
-            <p><b>Vehicle:</b> Car</p>
-            <p><b>Fare:</b> ₹250</p>
-            <p class="status">Status: Completed ✅</p>
-        </div>
+</div>
 
-        <div class="history-card">
-            <h3>Ride 3</h3>
+<script>
 
-            <p><b>Passenger:</b> Harshini</p>
-            <p><b>Pickup:</b> Hyderabad</p>
-            <p><b>Drop:</b> Vijayawada</p>
-            <p><b>Vehicle:</b> SUV</p>
-            <p><b>Fare:</b> ₹540</p>
-            <p class="status">Status: Completed ✅</p>
-        </div>
+async function loadHistory(){
 
-    </div>
+try{
+
+const response =
+await fetch(
+"http://localhost:3000/driverHistory"
+);
+
+const rides =
+await response.json();
+
+const historyBox =
+document.getElementById("historyBox");
+
+if(rides.length === 0){
+
+historyBox.innerHTML = `
+<p class="no-rides">
+No Ride History Found 🚖
+</p>
+`;
+
+return;
+
+}
+
+let html = "";
+
+rides.forEach(ride => {
+
+html += `
+
+<div class="ride-card">
+
+<p>
+<b>Passenger:</b>
+${ride.username}
+</p>
+
+<p>
+<b>Pickup:</b>
+${ride.pickup}
+</p>
+
+<p>
+<b>Drop:</b>
+${ride.drop_location}
+</p>
+
+<p>
+<b>Vehicle:</b>
+${ride.vehicle}
+</p>
+
+<p>
+<b>Fare:</b>
+₹${ride.fare}
+</p>
+
+<p>
+<b>Time Taken:</b>
+${ride.ride_time} mins
+</p>
+
+</div>
+
+`;
+
+});
+
+historyBox.innerHTML = html;
+
+}catch(error){
+
+console.log(error);
+
+}
+
+}
+
+loadHistory();
+
+</script>
 
 </body>
 </html>

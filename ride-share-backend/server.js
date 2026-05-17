@@ -2,13 +2,41 @@ const express = require("express");
 const cors = require("cors");
 const db = require("./db");
 
+const multer = require("multer");
+const path = require("path");
+
 const app = express();
 
+app.use("/uploads",
+express.static("uploads"));
 app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {
     res.send("Ride Share Backend Running 🚀");
+});
+
+
+// ================= LICENSE UPLOAD =================
+
+const storage = multer.diskStorage({
+
+    destination: function (req, file, cb) {
+
+        cb(null, "uploads/");
+
+    },
+
+    filename: function (req, file, cb) {
+
+        cb(null, Date.now() + path.extname(file.originalname));
+
+    }
+
+});
+
+const upload = multer({
+    storage: storage
 });
 
 
@@ -20,7 +48,6 @@ app.post("/register", (req, res) => {
 
     let sql = "";
 
-    // captain register
     if(role === "captain"){
 
         sql = `
@@ -30,7 +57,6 @@ app.post("/register", (req, res) => {
 
     }else{
 
-        // user register
         sql = `
         INSERT INTO users(name,email,password,role)
         VALUES(?,?,?,?)
@@ -69,7 +95,6 @@ app.post("/login", (req, res) => {
 
     let table = "";
 
-    // role check
     if(role === "captain"){
 
         table = "captains";
@@ -178,7 +203,7 @@ app.get("/rides/:username", (req, res) => {
     SELECT * FROM rides
     WHERE username=?
     ORDER BY id DESC
-    LIMIT 3
+    LIMIT 10
     `;
 
     db.query(sql, [username], (err, result) => {
@@ -318,6 +343,9 @@ app.get("/driverDashboard", (req, res) => {
 
 });
 
+
+// ================= DRIVER DATA =================
+
 app.get("/driverdata/:name", (req, res) => {
 
 const name = req.params.name;
@@ -348,6 +376,9 @@ data:result[0]
 });
 
 });
+
+
+// ================= RIDE STATUS =================
 
 app.get("/rideStatus/:username",(req,res)=>{
 
@@ -390,18 +421,21 @@ success:false
 
 });
 
+
+// ================= ADMIN STATS =================
+
 app.get("/admin/stats", async (req,res)=>{
 
 try{
 
 const [users] =
 await db.promise().query(
-"SELECT COUNT(*) AS totalUsers FROM users WHERE role='user'"
+"SELECT COUNT(*) AS totalUsers FROM users"
 );
 
 const [drivers] =
 await db.promise().query(
-"SELECT COUNT(*) AS totalDrivers FROM users WHERE role='captain'"
+"SELECT COUNT(*) AS totalDrivers FROM captains"
 );
 
 const [rides] =
@@ -441,6 +475,114 @@ error:"Server Error"
 }
 
 });
+
+
+// ================= LICENSE UPLOAD =================
+
+app.post(
+    "/upload-license",
+    upload.single("license"),
+
+    (req, res) => {
+
+        const {
+            driver_name,
+            license_number
+        } = req.body;
+
+        const file_name = req.file.filename;
+
+        const sql = `
+        INSERT INTO driver_licenses
+        (driver_name, license_number, file_name)
+        VALUES (?, ?, ?)
+        `;
+
+        db.query(
+            sql,
+            [driver_name, license_number, file_name],
+
+            (err, result) => {
+
+                if(err){
+
+                    console.log(err);
+
+                    return res.json({
+                        success:false,
+                        message:"Upload Failed"
+                    });
+
+                }
+
+                res.json({
+                    success:true,
+                    message:"License Uploaded Successfully ✅"
+                });
+
+            }
+        );
+
+});
+
+
+// ================= VIEW LICENSES =================
+
+app.get("/licenses", (req,res)=>{
+
+    const sql = `
+    SELECT * FROM driver_licenses
+    ORDER BY id DESC
+    `;
+
+    db.query(sql,(err,result)=>{
+
+        if(err){
+
+            console.log(err);
+
+            return res.json([]);
+
+        }
+
+        res.json(result);
+
+    });
+
+});
+
+// ================= VERIFY LICENSE =================
+
+app.put("/verify-license/:id",(req,res)=>{
+
+const id = req.params.id;
+
+const sql = `
+UPDATE driver_licenses
+SET status='Verified'
+WHERE id=?
+`;
+
+db.query(sql,[id],(err,result)=>{
+
+if(err){
+
+console.log(err);
+
+return res.json({
+success:false
+});
+
+}
+
+res.json({
+success:true
+});
+
+});
+
+});
+
 
 // ================= START SERVER =================
 

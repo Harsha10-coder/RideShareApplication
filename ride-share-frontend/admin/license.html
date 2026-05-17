@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Verify Licenses</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+min-height:100vh;
+background:url('../images/bg.jpg') no-repeat center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(4px);
+z-index:-1;
+}
+
+.container{
+width:900px;
+background:rgba(255,255,255,0.3);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+font-size:42px;
+color:#000;
+}
+
+.license-card{
+background:rgba(255,255,255,0.35);
+padding:20px;
+border-radius:18px;
+margin-bottom:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.license-card p{
+font-size:18px;
+margin:10px 0;
+color:#111;
+}
+
+.btns{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+button{
+padding:12px 18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+color:white;
+}
+
+.verify-btn{
+background:#28a745;
+}
+
+.reject-btn{
+background:#dc3545;
+}
+
+.view-btn{
+background:#007bff;
+}
+
+.status{
+margin-top:10px;
+font-weight:bold;
+font-size:18px;
+}
+
+.verified{
+color:green;
+}
+
+.rejected{
+color:red;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+<i class="fa-solid fa-id-card"></i>
+License Verification
+</h1>
+
+<div id="licenseList">
+
+<h2 style="text-align:center;">
+Loading...
+</h2>
+
+</div>
+
+</div>
+
+<script>
+
+async function loadLicenses(){
+
+try{
+
+const response =
+await fetch("http://localhost:3000/licenses");
+
+const data = await response.json();
+
+const box =
+document.getElementById("licenseList");
+
+if(data.length === 0){
+
+box.innerHTML = `
+<h2 style="text-align:center;">
+No Licenses Uploaded
+</h2>
+`;
+
+return;
+
+}
+
+let html = "";
+
+data.forEach((license)=>{
+
+html += `
+
+<div class="license-card">
+
+<p>
+<b>Driver Name:</b>
+${license.driver_name}
+</p>
+
+<p>
+<b>License Number:</b>
+${license.license_number}
+</p>
+
+<p>
+<b>Status:</b>
+
+<span class="
+${license.status === 'Verified'
+? 'verified'
+: license.status === 'Rejected'
+? 'rejected'
+: ''}
+">
+
+${license.status}
+
+</span>
+
+</p>
+
+<div class="btns">
+
+<a href="http://localhost:3000/uploads/${license.file_name}"
+target="_blank">
+
+<button class="view-btn">
+
+<i class="fa-solid fa-eye"></i>
+View License
+
+</button>
+
+</a>
+
+<button
+class="verify-btn"
+onclick="verifyLicense(${license.id})">
+
+<i class="fa-solid fa-check"></i>
+Verify
+
+</button>
+
+<button
+class="reject-btn"
+onclick="rejectLicense(${license.id})">
+
+<i class="fa-solid fa-xmark"></i>
+Reject
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+box.innerHTML = html;
+
+}catch(error){
+
+console.log(error);
+
+}
+
+}
+
+
+/* VERIFY LICENSE */
+
+async function verifyLicense(id){
+
+await fetch(
+`http://localhost:3000/verify-license/${id}`,
+{
+method:"PUT"
+}
+);
+
+alert("License Verified ✅");
+
+loadLicenses();
+
+}
+
+
+/* REJECT LICENSE */
+
+async function rejectLicense(id){
+
+await fetch(
+`http://localhost:3000/reject-license/${id}`,
+{
+method:"PUT"
+}
+);
+
+alert("License Rejected ❌");
+
+loadLicenses();
+
+}
+
+
+loadLicenses();
+
+</script>
+
+</body>
+</html>

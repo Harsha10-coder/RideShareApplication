@@ -1,24 +1,28 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>Active Ride</title>
+<meta charset="UTF-8">
+<title>Active Ride</title>
 
-    <style>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
 
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
+font-family:Arial,sans-serif;
 }
 
 body{
 height:100vh;
+background:url('../images/bg.jpg') no-repeat center/cover;
 display:flex;
 justify-content:center;
 align-items:center;
-font-family:Arial;
-background:url('../images/bg.jpg') no-repeat center/cover;
 }
 
 body::before{
@@ -26,77 +30,104 @@ content:"";
 position:fixed;
 inset:0;
 background:rgba(255,255,255,0.25);
-backdrop-filter:blur(3px);
+backdrop-filter:blur(4px);
 z-index:-1;
 }
 
 .card{
-width:380px;
+width:420px;
 padding:30px;
-background:rgba(255,255,255,0.35);
+border-radius:22px;
+background:rgba(255,255,255,0.3);
 backdrop-filter:blur(15px);
-border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1{
 text-align:center;
-box-shadow:0 10px 25px rgba(0,0,0,0.3);
+margin-bottom:25px;
+font-size:45px;
 }
 
-.card h2{
-margin-bottom:20px;
+.ride-box{
+background:rgba(255,255,255,0.25);
+padding:20px;
+border-radius:18px;
 }
 
-.info{
-background:rgba(255,255,255,0.35);
-padding:15px;
-border-radius:12px;
-margin-top:15px;
-text-align:left;
-}
-
-.info p{
-margin:12px 0;
-font-size:17px;
+.ride-box p{
+margin:15px 0;
+font-size:18px;
+color:#111;
 }
 
 .status{
-margin-top:15px;
+text-align:center;
+margin-top:25px;
 font-size:18px;
 font-weight:bold;
-color:green;
+color:#28a745;
+}
+
+.btns{
+display:flex;
+gap:10px;
+margin-top:25px;
 }
 
 button{
-width:100%;
+flex:1;
 padding:14px;
-margin-top:20px;
-background:#28a745;
-color:white;
 border:none;
-border-radius:10px;
-cursor:pointer;
+border-radius:12px;
 font-size:16px;
 font-weight:bold;
+cursor:pointer;
+color:white;
 transition:0.3s;
 }
 
-button:hover{
-background:#1d7c34;
+.accept-btn{
+background:#28a745;
 }
 
-    </style>
+.accept-btn:hover{
+background:#1e7e34;
+}
 
+.reject-btn{
+background:#dc3545;
+}
+
+.reject-btn:hover{
+background:#b52b38;
+}
+
+.complete-btn{
+background:#007bff;
+margin-top:18px;
+width:100%;
+display:none;
+}
+
+.complete-btn:hover{
+background:#0056b3;
+}
+
+</style>
 </head>
 
 <body>
 
 <div class="card">
 
-<h2>🚖 Active Ride</h2>
+<h1>🚕 Active Ride</h1>
 
-<div class="info">
+<div class="ride-box">
 
 <p>
 <b>Passenger:</b>
-<span id="user"></span>
+<span id="passenger"></span>
 </p>
 
 <p>
@@ -121,14 +152,30 @@ background:#1d7c34;
 
 </div>
 
-<div class="status">
 
-Passenger On Board ✅
+<div class="btns"
+id="actionBtns">
+
+<button class="accept-btn"
+onclick="acceptRide()">
+
+Accept
+
+</button>
+
+<button class="reject-btn"
+onclick="rejectRide()">
+
+Reject
+
+</button>
 
 </div>
 
-<button onclick="completeRide()">
-
+<button class="complete-btn"
+id="completeBtn"
+style="display:none;"
+onclick="completeRide()">
 Complete Ride
 
 </button>
@@ -137,36 +184,118 @@ Complete Ride
 
 <script>
 
-fetch("http://localhost:3000/activeRide")
+/* LOAD ACTIVE RIDE */
 
-.then(res => res.json())
+async function loadRide(){
 
-.then(data => {
+try{
+
+const response =
+await fetch(
+"http://localhost:3000/activeRide"
+);
+
+const data =
+await response.json();
+
+if(data.success){
 
 const ride = data.ride;
 
-document.getElementById("user")
-.innerText = ride.username;
+document.getElementById("passenger")
+.innerText =
+ride.username;
 
 document.getElementById("pickup")
-.innerText = ride.pickup;
+.innerText =
+ride.pickup;
 
 document.getElementById("drop")
-.innerText = ride.drop_location;
+.innerText =
+ride.drop_location;
 
-});
+document.getElementById("vehicle")
+.innerText =
+ride.vehicle;
+
+document.getElementById("fare")
+.innerText =
+ride.fare;
+
+}
+
+}catch(error){
+
+console.log(error);
+
+}
+
+}
+
+loadRide();
+
+
+/* ACCEPT RIDE */
+
+function acceptRide(){
+
+localStorage.setItem(
+"rideAccepted",
+"true"
+);
+
+/* STATUS CHANGE */
+
+document.getElementById("statusText")
+.innerHTML =
+"Passenger On Board ✅";
+
+/* HIDE BUTTONS */
+
+document.getElementById("actionBtns")
+.style.display =
+"none";
+
+/* SHOW COMPLETE BUTTON */
+
+document.getElementById("completeBtn")
+.style.display =
+"block";
+
+}
+
+
+/* REJECT */
+
+function rejectRide(){
+
+alert("Ride Rejected ❌");
+
+window.location.href =
+"driver-dashboard.html";
+
+}
+
+
+/* COMPLETE RIDE */
 
 function completeRide(){
 
-localStorage.setItem("rideCompleted","true");
+localStorage.setItem(
+"rideCompleted",
+"true"
+);
 
 alert("Ride Completed ✅");
 
-window.location.href = "ride-history.html";
+/* GO HISTORY */
+
+window.location.href =
+"ride-history.html";
 
 }
 
 </script>
-</body>
 
+</body>
 </html>

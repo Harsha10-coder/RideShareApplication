@@ -47,7 +47,7 @@ overflow:hidden;
 box-shadow:0 10px 30px rgba(0,0,0,0.3);
 }
 
-/* Map */
+/* MAP */
 
 .map{
 width:100%;
@@ -55,11 +55,13 @@ height:320px;
 border:none;
 }
 
-/* Driver Details */
+/* DETAILS */
 
 .details{
 padding:20px;
 }
+
+/* DRIVER */
 
 .driver{
 display:flex;
@@ -83,7 +85,7 @@ color:#666;
 margin-top:4px;
 }
 
-/* Ride Details */
+/* RIDE INFO */
 
 .ride-info p{
 margin:10px 0;
@@ -96,7 +98,7 @@ margin-right:8px;
 color:#007bff;
 }
 
-/* Buttons */
+/* BUTTONS */
 
 .btns{
 display:flex;
@@ -140,6 +142,8 @@ background:#007bff;
 background:#0056b3;
 }
 
+/* STATUS */
+
 .status{
 margin-top:18px;
 text-align:center;
@@ -160,8 +164,12 @@ color:#28a745;
 <!-- GOOGLE MAP -->
 
 <iframe
-class="map"
-src="https://maps.google.com/maps?q=nellore&t=&z=13&ie=UTF8&iwloc=&output=embed">
+id="mapFrame"
+width="100%"
+height="320"
+style="border:0;"
+loading="lazy"
+allowfullscreen>
 </iframe>
 
 <div class="details">
@@ -174,7 +182,7 @@ src="https://maps.google.com/maps?q=nellore&t=&z=13&ie=UTF8&iwloc=&output=embed"
 
 <div>
 
-<h3>Suresh</h3>
+<h3 id="driverName"></h3>
 
 <p class="rating">
 ⭐ 4.8 • On the way
@@ -243,6 +251,8 @@ Complete
 
 </div>
 
+<!-- STATUS -->
+
 <div class="status" id="statusText">
 Driver is arriving 🚖
 </div>
@@ -259,48 +269,82 @@ Driver is arriving 🚖
 
 function callDriver(){
 
-alert("Driver Number: 9876543210 📞");
+const driverPhone =
+localStorage.getItem("driverPhone") || "9876543210";
+
+alert("Driver Number: " + driverPhone + " 📞");
 
 }
 
-/* RESET DRIVER COMPLETE STATUS */
+/* RESET STATUS */
 
 localStorage.setItem("rideCompleted","false");
 
-/* LOAD RIDE DATA */
+/* LOAD DATA */
+
+const pickup =
+localStorage.getItem("pickup") || "Vijayawada";
+
+const drop =
+localStorage.getItem("drop") || "Hyderabad";
+
+const vehicle =
+localStorage.getItem("vehicle") || "Car";
+
+const fare =
+localStorage.getItem("fare") || "300";
+
+const driverName =
+localStorage.getItem("driverName") || "Suresh";
+
+/* DISPLAY */
 
 document.getElementById("pickup").innerText =
-localStorage.getItem("pickup") || "Not Available";
+pickup;
 
 document.getElementById("drop").innerText =
-localStorage.getItem("drop") || "Not Available";
+drop;
 
 document.getElementById("vehicle").innerText =
-localStorage.getItem("vehicle") || "Vehicle";
+vehicle;
 
 document.getElementById("fare").innerText =
-localStorage.getItem("fare") || "0";
+fare;
 
-/* CANCEL RIDE */
+document.getElementById("driverName").innerText =
+driverName;
+
+/* MAP */
+
+document.getElementById("mapFrame").src =
+`https://maps.google.com/maps?q=${pickup}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+
+/* CANCEL */
 
 function cancelRide(){
 
 alert("Ride Cancelled ❌");
 
-window.location.href = "Dashboard.html";
+window.location.href =
+"Dashboard.html";
 
 }
 
-/* COMPLETE RIDE BY USER */
+/* COMPLETE */
 
 function manualComplete(){
+
+localStorage.setItem(
+"rideCompleted",
+"true"
+);
 
 window.location.href =
 "RideCompleted.html";
 
 }
 
-/* CHECK DRIVER COMPLETION */
+/* AUTO CHECK */
 
 setInterval(()=>{
 
@@ -315,6 +359,28 @@ window.location.href =
 }
 
 },2000);
+
+/* STATUS ANIMATION */
+
+let dots = 0;
+
+setInterval(()=>{
+
+dots++;
+
+if(dots > 3){
+
+dots = 0;
+
+}
+
+document.getElementById("statusText")
+.innerText =
+"Driver is arriving" +
+".".repeat(dots) +
+" 🚖";
+
+},500);
 
 </script>
 

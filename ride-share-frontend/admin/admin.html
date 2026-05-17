@@ -152,6 +152,22 @@ Admin Dashboard
 
 <div class="bottom">
 
+    <button onclick="goLicenses()"
+style="
+padding:14px 20px;
+border:none;
+border-radius:12px;
+background:#28a745;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+margin-right:10px;
+">
+<i class="fa-solid fa-id-card"></i>
+Verify Licenses
+</button>
+
 <button class="refresh"
 onclick="loadAdminData()">
 
@@ -176,43 +192,53 @@ Logout
 
 <script>
 
-async function loadAdminData(){
-
-try{
+async function loadStats(){
 
 const response =
-await fetch("http://localhost:3000/admin/stats");
+await fetch(
+"http://localhost:3000/admin/stats"
+);
 
 const data =
 await response.json();
 
-document.getElementById("users").innerText =
-data.totalUsers || 0;
+document.getElementById("users")
+.innerText =
+data.totalUsers;
 
-document.getElementById("drivers").innerText =
-data.totalDrivers || 0;
+document.getElementById("drivers")
+.innerText =
+data.totalDrivers;
 
-document.getElementById("rides").innerText =
-data.totalRides || 0;
+document.getElementById("rides")
+.innerText =
+data.totalRides;
 
-document.getElementById("earnings").innerText =
-data.totalEarnings || 0;
-
-}catch(error){
-
-console.log(error);
-
-alert("Failed to load admin data");
+document.getElementById("earnings")
+.innerText =
+"₹ " + data.totalEarnings;
 
 }
 
+loadStats();
+
+
+/* VERIFY LICENSE PAGE */
+
+function goLicenses(){
+
+window.location.href =
+"license.html";
+
 }
 
-loadAdminData();
+
+/* LOGOUT */
 
 function logout(){
 
-window.location.href = "Login.html";
+window.location.href =
+"admin-login.html";
 
 }
 
